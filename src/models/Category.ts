@@ -13,7 +13,7 @@ export interface ICategory extends Document {
   slug: string;
   description?: string;
   image?: string;
-  parentCategory?: mongoose.Types.ObjectId;
+  parentCategory?: mongoose.Types.ObjectId | null;
   displayOrder: number;
   isActive: boolean;
   isRestricted: boolean;

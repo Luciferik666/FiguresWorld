@@ -2,7 +2,7 @@ import { connectToDatabase } from "./db";
 import { User } from "@/models/User";
 import { Address } from "@/models/Address";
 import { Category } from "@/models/Category";
-import { Product } from "@/models/Product";
+import { Product, type IProduct } from "@/models/Product";
 import { Order } from "@/models/Order";
 import { OrderItem } from "@/models/OrderItem";
 import { Invoice } from "@/models/Invoice";
@@ -132,6 +132,7 @@ export async function seedStoreData() {
   const productsDefs = animeCatalog.map(({ categorySlug, subcategorySlug, ...prod }) => ({
     ...prod,
     title: prod.name,
+    status: prod.status as IProduct["status"], // JSON imports widen this to string; the schema enum validates it
     category: categoryMap[categorySlug]._id,
     subcategory: subcategorySlug ? categoryMap[subcategorySlug]?._id ?? null : null,
   }));

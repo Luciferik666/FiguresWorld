@@ -15,12 +15,12 @@ export interface IProductDimensions {
 }
 
 export interface IProductSpecification {
-  scale?: string;
+  scale?: string | null;
   material?: string;
-  heightCm?: number;
+  heightCm?: number | null;
   manufacturer?: string;
-  originCountry?: string;
-  releaseYear?: number;
+  originCountry?: string | null;
+  releaseYear?: number | null;
 }
 
 export interface IProduct extends Document {
@@ -29,7 +29,7 @@ export interface IProduct extends Document {
   slug: string;
   description: string;
   price: number;
-  discountPrice?: number;
+  discountPrice?: number | null;
   compareAtPrice?: number;
   costPrice?: number;
   stock: number;
@@ -39,7 +39,7 @@ export interface IProduct extends Document {
   brand?: string;
   series?: string;
   sku: string;
-  barcode?: string;
+  barcode?: string | null;
   weight: number;
   dimensions: IProductDimensions;
   images: IProductImage[];
@@ -86,6 +86,13 @@ const ProductSpecificationSchema = new Schema<IProductSpecification>(
   },
   { _id: false }
 );
+
+// Mongoose honours strictPopulate as a schema option but its SchemaOptions type omits it,
+// so the options live in a variable instead of an inline literal.
+const productSchemaOptions = {
+  timestamps: true,
+  strictPopulate: false,
+};
 
 const ProductSchema = new Schema<IProduct>(
   {
@@ -232,10 +239,7 @@ const ProductSchema = new Schema<IProduct>(
       min: 0,
     },
   },
-  {
-    timestamps: true,
-    strictPopulate: false,
-  }
+  productSchemaOptions
 );
 
 // Pre-save hook to ensure name and title stay synced
