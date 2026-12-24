@@ -1,7 +1,13 @@
 import { seedAuthData } from "@/lib/seed";
-import { apiSuccess, handleApiError } from "@/lib/api-response";
+import { apiError, apiSuccess, handleApiError } from "@/lib/api-response";
 
-export async function GET() {
+// Seeding creates admin and staff accounts with passwords that are in the source code, and this
+// route has no login check, so it only exists outside production. Use scripts/create-admin.js there.
+async function handleSeed() {
+  if (process.env.NODE_ENV === "production") {
+    return apiError("Not found", 404);
+  }
+
   try {
     const result = await seedAuthData();
     return apiSuccess(result, "Auth seed completed successfully");
@@ -10,11 +16,10 @@ export async function GET() {
   }
 }
 
+export async function GET() {
+  return handleSeed();
+}
+
 export async function POST() {
-  try {
-    const result = await seedAuthData();
-    return apiSuccess(result, "Auth seed completed successfully");
-  } catch (err) {
-    return handleApiError(err);
-  }
+  return handleSeed();
 }
