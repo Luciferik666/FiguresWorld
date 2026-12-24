@@ -2,9 +2,11 @@ const { Client } = require("pg");
 const bcrypt = require("bcryptjs");
 const mongoose = require("mongoose");
 
-const PG_CONNECTION =
-  process.env.DATABASE_URL ||
-  "postgresql://postgres:YOUR-PASSWORD@db.jcafygcduqekgoaixddo.supabase.co:5432/postgres";
+if (!process.env.DATABASE_URL) {
+  console.error("DATABASE_URL is not set. Set it to your Supabase connection string and run this again.");
+  process.exit(1);
+}
+const PG_CONNECTION = process.env.DATABASE_URL;
 
 const MONGODB_URI =
   process.env.MONGODB_URI || "mongodb://localhost:27017/figuresworld";

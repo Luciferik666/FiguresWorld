@@ -1,7 +1,12 @@
 const { Client } = require("pg");
 
+if (!process.env.DATABASE_URL) {
+  console.error("DATABASE_URL is not set. Set it to your Supabase connection string and run this again.");
+  process.exit(1);
+}
+
 const client = new Client({
-  connectionString: "postgresql://postgres:YOUR-PASSWORD@db.jcafygcduqekgoaixddo.supabase.co:5432/postgres",
+  connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false },
 });
 
